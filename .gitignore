@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.env*
+*.log
+*.bak
+*.sql
+*.zip
+*.tar.gz
