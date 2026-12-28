@@ -19,39 +19,34 @@ const GONE_PATTERNS = [
   /^\/xmlrpc\.php$/i,
 ];
 
+/* Permanent redirect to another address on this site */
+function moved(request, pathname, dropParam) {
+  const url = new URL(request.url);
+  url.pathname = pathname;
+  if (dropParam) url.searchParams.delete(dropParam);
+  return NextResponse.redirect(url, 301);
+}
+
 export function middleware(request) {
-  const { pathname, searchParams } = request.nextUrl;
+  const { searchParams } = request.nextUrl;
+  const fullPath = new URL(request.url).pathname;
+  const pathname = fullPath.replace(/(.)\/+$/, '$1');
 
-  // Specific 301 redirects for SEO recovery
-  // A) Dr. Demaili -> /team
-  if (
-    pathname === '/team/fiknete-demaili' ||
-    pathname === '/team/fiknete-demaili/' ||
-    /^\/doctor\/.*demaili.*$/i.test(pathname)
-  ) {
-    const url = request.nextUrl.clone();
-    url.pathname = '/team';
-    return NextResponse.redirect(url, 301);
+  // A doctor who is no longer listed -> /team
+  if (/^\/doctor\/.*demaili.*$/i.test(pathname)) return moved(request, '/team');
+
+  // Known pages written with capital letters, e.g. /leistungen/Therapien
+  if (/^\/leistungen\/therapien$/i.test(pathname) && pathname !== '/leistungen/therapien') {
+    return moved(request, '/leistungen/therapien');
   }
 
-  // C) /leistungen/Therapien (uppercase) -> /leistungen/therapien
-  if (pathname === '/leistungen/Therapien' || pathname === '/leistungen/Therapien/') {
-    const url = request.nextUrl.clone();
-    url.pathname = '/leistungen/therapien';
-    return NextResponse.redirect(url, 301);
-  }
-
-  // B) Vorsorge & Check-up variants (with %20, %26, hyphens, uppercase) -> /leistungen/vorsorge-checkup
+  // Vorsorge & Check-up variants (with %20, %26, hyphens, capitals)
   try {
     const decodedPath = decodeURIComponent(pathname).toLowerCase();
-    if (decodedPath.includes('vorsorge') && decodedPath.includes('check')) {
-      if (pathname !== '/leistungen/vorsorge-checkup') {
-        const url = request.nextUrl.clone();
-        url.pathname = '/leistungen/vorsorge-checkup';
-        return NextResponse.redirect(url, 301);
-      }
+    if (/^\/(leistungen|service)\/.*vorsorge.*check/.test(decodedPath) && pathname !== '/leistungen/vorsorge-checkup') {
+      return moved(request, '/leistungen/vorsorge-checkup');
     }
-  } catch (e) {
+  } catch {
     // ignore decode error
   }
 
@@ -69,23 +64,11 @@ export function middleware(request) {
     }
   }
 
-  // 2. Strip WordPress search query params (?s=...)
-  if (searchParams.has('s')) {
-    const url = request.nextUrl.clone();
-    url.searchParams.delete('s');
-    url.pathname = '/';
-    return NextResponse.redirect(url, 301);
-  }
+  // 2. WordPress search (?s=...) and pagination (?_page=2)
+  if (searchParams.has('s')) return moved(request, '/', 's');
+  if (searchParams.has('_page')) return moved(request, '/', '_page');
 
-  // 3. Strip WordPress pagination query params (?_page=2)
-  if (searchParams.has('_page')) {
-    const url = request.nextUrl.clone();
-    url.searchParams.delete('_page');
-    url.pathname = '/';
-    return NextResponse.redirect(url, 301);
-  }
-
-  // 4. Strip rest_route query params
+  // 3. WordPress rest_route
   if (searchParams.has('rest_route')) {
     return new NextResponse(null, {
       status: 410,
@@ -95,6 +78,9 @@ export function middleware(request) {
       },
     });
   }
+
+  // 4. No slash at the end
+  if (pathname !== fullPath) return moved(request, pathname);
 
   return NextResponse.next();
 }
