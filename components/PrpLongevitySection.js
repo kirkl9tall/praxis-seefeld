@@ -162,8 +162,6 @@ export const DETAILED_TREATMENTS = [
     badge: 'TOP HIGHLIGHT',
     badgeType: 'star',
     isFeatured: true,
-    price: 'ab CHF 350',
-    priceNote: 'Paketpreise für 3er-Kuren',
     icon: PrpDropletIcon,
     shortDesc: 'Hochkonzentriertes Plättchen-reiches Plasma aus eigenem Blut zur natürlichen Straffung, Haarwurzelstimulation und Schmerzlinderung.',
     tags: ['Vampir-Lifting', 'Gegen Haarausfall', 'Arthrose & Gelenke'],
@@ -182,7 +180,6 @@ export const DETAILED_TREATMENTS = [
     badge: 'ANTI-AGING STAR',
     badgeType: 'featured',
     isFeatured: false,
-    price: 'ab CHF 450',
     priceNote: 'Individuelle Dosierung',
     icon: NadDnaIcon,
     shortDesc: 'Das zelluläre Schlüsselmolekül für Langlebigkeit: reaktiviert mitochondriale Kraftwerke, schützt DNA-Stränge und bekämpft Fatigue.',
@@ -202,8 +199,6 @@ export const DETAILED_TREATMENTS = [
     badge: 'ENERGIE-BOOSTER',
     badgeType: 'vital',
     isFeatured: false,
-    price: 'ab CHF 200',
-    priceNote: 'Häufig Kassenleistung nach Tarmed',
     icon: EisenVitalityIcon,
     shortDesc: 'Hochwirksame intravenöse Eisen-Substitution (z.B. Ferinject®) zur raschen Auffüllung der körpereigenen Eisenspeicher ohne Magen-Darm-Beschwerden.',
     tags: ['Ferinject IV', 'Laborbefund vor Ort', 'Gegen Erschöpfung'],
@@ -222,7 +217,6 @@ export const DETAILED_TREATMENTS = [
     badge: 'IMMUN-SCHILD',
     badgeType: 'defense',
     isFeatured: false,
-    price: 'ab CHF 250',
     priceNote: '7.5g bis 15g Pascorbin®',
     icon: VitaminCShieldIcon,
     shortDesc: 'Hochdosierte Ascorbinsäure direkt in die Blutbahn für sofortige Abwehrkraft, Entzündungshemmung und antioxidativen Zellschutz.',
@@ -242,7 +236,6 @@ export const DETAILED_TREATMENTS = [
     badge: 'CELL DETOX',
     badgeType: 'detox',
     isFeatured: false,
-    price: 'ab CHF 280',
     priceNote: 'Reduziertes L-Glutathion',
     icon: GlutathionHexIcon,
     shortDesc: 'Das stärkste körpereigene Schutzmolekül zur Neutralisierung von Zellgiften, Unterstützung der hepatischen Entgiftung und für jugendlichen Skin-Glow.',
@@ -262,7 +255,6 @@ export const DETAILED_TREATMENTS = [
     badge: 'O₂ VITALISIERUNG',
     badgeType: 'oxygen',
     isFeatured: false,
-    price: 'ab CHF 180',
     priceNote: 'Grosse oder kleine Eigenblutkur',
     icon: OzonOxygenIcon,
     shortDesc: 'Aktiviert die mikrovaskuläre Durchblutung, optimiert die Sauerstoffabgabe im Gewebe und stärkt das Immunsystem auf Zellebene.',
@@ -281,7 +273,6 @@ export const DETAILED_TREATMENTS = [
     category: 'infusion',
     badge: 'REGENERATION',
     badgeType: 'vital',
-    price: 'ab CHF 220',
     icon: AminoIcon,
     shortDesc: 'Ausgewogener Komplex essenzieller Aminosäuren zur Unterstützung des Muskelstoffwechsels, Nervensystems und geistigen Fokus.',
     tags: ['Muskelerhalt', 'Fokus & Mental', 'Sport-Erholung'],
@@ -298,7 +289,6 @@ export const DETAILED_TREATMENTS = [
     category: 'infusion',
     badge: 'QUICK BOOST',
     badgeType: 'vital',
-    price: 'ab CHF 50',
     icon: SyringeIcon,
     shortDesc: 'In wenigen Minuten applizierter Energieschub mit hochdosiertem Vitamin B12, D3 oder B-Komplex für sofortige Vitalität.',
     tags: ['B12 Depot', 'Vitamin D3', 'In 5 Minuten'],
@@ -315,7 +305,6 @@ export const DETAILED_TREATMENTS = [
     category: 'longevity',
     badge: 'HIGH-TECH',
     badgeType: 'featured',
-    price: 'ab CHF 300',
     icon: SparklePulseIcon,
     shortDesc: 'Moderne Signalpeptide steuern körpereigene Regenerationsmechanismen, stimulieren Kollagen und fördern Langlebigkeit.',
     tags: ['Gewebeheilung', 'Zellsignalgebung', 'Anti-Aging'],
@@ -332,7 +321,6 @@ export const DETAILED_TREATMENTS = [
     category: 'longevity',
     badge: 'SCHMERZFREI',
     badgeType: 'oxygen',
-    price: 'ab CHF 100',
     icon: WaveEnergyIcon,
     shortDesc: 'Gezielte elektromagnetische Impulse regen das Membranpotential der Zellen an und unterstützen die Mikrozirkulation.',
     tags: ['Gelenkregeneration', 'Mikrozirkulation', 'Entspannung'],
@@ -349,7 +337,6 @@ export const DETAILED_TREATMENTS = [
     category: 'infusion',
     badge: 'MASSGESCHNEIDERT',
     badgeType: 'vital',
-    price: 'ab CHF 150',
     icon: VitaminCShieldIcon,
     shortDesc: 'Evidenzbasierte Optimierung Ihres biochemischen Nährstoffprofils anhand präziser labormedizinischer Vollblutanalysen.',
     tags: ['Präzisionsmedizin', 'Spurenelemente', 'Stoffwechsel'],
@@ -366,7 +353,6 @@ export const DETAILED_TREATMENTS = [
     category: 'longevity',
     badge: 'NERVENSCHUTZ',
     badgeType: 'detox',
-    price: 'ab CHF 200',
     icon: WaveEnergyIcon,
     shortDesc: 'Medizinische Begleitung bei chronischer Stressbelastung, innerer Unruhe und Schlafstörungen zur Wiederherstellung der Resilienz.',
     tags: ['Cortisol Check', 'Schlafqualität', 'Resilienz'],
@@ -383,7 +369,6 @@ export const DETAILED_TREATMENTS = [
     category: 'prp',
     badge: 'POST-VIRAL CARE',
     badgeType: 'featured',
-    price: 'ab CHF 300',
     icon: NadDnaIcon,
     shortDesc: 'Multimodales Behandlungskonzept mit Ozon, NAD+ und hochdosierten Antioxidantien zur Reaktivierung erschöpfter Mitochondrien.',
     tags: ['Mitochondrien', 'Anti-Fatigue', 'Mikrozirkulation'],
@@ -400,7 +385,6 @@ export const DETAILED_TREATMENTS = [
     category: 'longevity',
     badge: 'BIOIDENTISCH',
     badgeType: 'star',
-    price: 'ab CHF 350',
     icon: PrpDropletIcon,
     shortDesc: 'Sorgfältige labormedizinische Analyse und naturidentische Harmonisierung bei hormonellen Dysbalancen für neue Lebensfreude.',
     tags: ['Schilddrüse & DHEA', 'Bioidentisch', 'Balance'],
@@ -430,57 +414,24 @@ export default function PrpLongevitySection({ onOpenModal }) {
   const prpSchema = {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
-    'name': 'Hausarztpraxis am Seefeld Zürich – PRP-Therapie & Longevity Zentrum',
-    'url': 'https://www.praxis-seefeld.ch/#naturmedizin',
-    'telephone': '+41 44 422 24 13',
-    'image': 'https://www.praxis-seefeld.ch/og-image.jpg',
-    'priceRange': 'CHF',
-    'openingHoursSpecification': [
-      {
-        '@type': 'OpeningHoursSpecification',
-        'dayOfWeek': ['Monday', 'Tuesday', 'Thursday', 'Friday'],
-        'opens': '08:30',
-        'closes': '18:00'
-      }
-    ],
-    'address': {
-      '@type': 'PostalAddress',
-      'streetAddress': 'Seefeldstrasse 187',
-      'addressLocality': 'Zürich Seefeld',
-      'postalCode': '8008',
-      'addressCountry': 'CH'
-    },
+    '@id': `${SITE.url}/#clinic`,
+    'name': SITE.name,
     'medicalService': [
       {
         '@type': 'MedicalTherapy',
         'name': 'PRP-Eigenbluttherapie Zürich Seefeld (Platelet-Rich Plasma)',
         'description': '100% biologische Eigenbluttherapie für Vampir-Lifting (Hautverjüngung), Haarausfall-Therapie und Gelenkregeneration in Zürich Seefeld (Kreis 8).',
-        'procedureType': 'https://schema.org/TherapeuticProcedure',
-        'offers': {
-          '@type': 'Offer',
-          'price': '350',
-          'priceCurrency': 'CHF'
-        }
+        'procedureType': 'https://schema.org/TherapeuticProcedure'
       },
       {
         '@type': 'MedicalTherapy',
         'name': 'NAD+ Longevity Infusion Zürich Seefeld',
-        'description': 'Mitochondriale Verjüngung und zelluläre ATP-Energieproduktion zur Bekämpfung von Müdigkeit und Brain Fog in Zürich Seefeld.',
-        'offers': {
-          '@type': 'Offer',
-          'price': '450',
-          'priceCurrency': 'CHF'
-        }
+        'description': 'Mitochondriale Verjüngung und zelluläre ATP-Energieproduktion zur Bekämpfung von Müdigkeit und Brain Fog in Zürich Seefeld.'
       },
       {
         '@type': 'MedicalTherapy',
         'name': 'Eiseninfusion Zürich Seefeld (Ferinject)',
-        'description': 'Ärztlich überwachte Eiseninfusionen bei nachgewiesenem Ferritinmangel im hauseigenen Labor Zürich Seefeld.',
-        'offers': {
-          '@type': 'Offer',
-          'price': '200',
-          'priceCurrency': 'CHF'
-        }
+        'description': 'Ärztlich überwachte Eiseninfusionen bei nachgewiesenem Ferritinmangel im hauseigenen Labor Zürich Seefeld.'
       }
     ]
   };
@@ -565,19 +516,13 @@ export default function PrpLongevitySection({ onOpenModal }) {
                 {/* Featured Accent Gradient Top Strip */}
                 {isPrpStar && <div className="prpStarStrip" aria-hidden="true" />}
 
-                {/* Card Top Row: Badge & Price */}
+                {/* Card Top Row: Badge */}
                 <div className="prpCardTop">
                   <div className={`prpBadge prpBadge_${item.badgeType || 'vital'}`}>
                     {item.badgeType === 'star' && (
                       <span className="prpBadgeStarIcon"><StarIcon size={12} color="#ffffff" /></span>
                     )}
                     <span>{item.badge}</span>
-                  </div>
-                  <div className="prpPriceWrap">
-                    <span className="prpPriceVal" itemProp="offers" itemScope itemType="https://schema.org/Offer">
-                      <meta itemProp="priceCurrency" content="CHF" />
-                      {item.price}
-                    </span>
                   </div>
                 </div>
 
@@ -918,22 +863,7 @@ export default function PrpLongevitySection({ onOpenModal }) {
           border: 1px solid #BAE6FD;
         }
 
-        .prpPriceWrap {
-          text-align: right;
-        }
 
-        .prpPriceVal {
-          font-family: var(--f-head, serif);
-          font-size: 17px;
-          font-weight: 800;
-          color: var(--teal-dark, #15366C);
-          background: #EBF5FC;
-          padding: 4px 12px;
-          border-radius: 12px;
-          border: 1px solid #D3E8F7;
-          display: inline-block;
-          white-space: nowrap;
-        }
 
         /* ── Header: Icon + Titles ── */
         .prpCardHeader {
