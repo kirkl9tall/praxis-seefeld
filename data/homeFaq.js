@@ -1,6 +1,6 @@
 /* Questions of the homepage: the one source for the visible list and the FAQPage JSON-LD.
    The wording is approved by the practice, so do not rephrase it here. */
-import { ALTSTETTEN_ON_WEDNESDAY, LONG_TERM_ECG_AND_LAB_TIME } from './switches';
+import { LONG_TERM_ECG } from './switches';
 
 export const HOME_FAQ = [
   {
@@ -13,7 +13,7 @@ export const HOME_FAQ = [
   },
   {
     "q": "Die Praxis ist am Mittwoch geschlossen. Wohin kann ich mich wenden?",
-    "a": (ALTSTETTEN_ON_WEDNESDAY ? "Am Mittwoch erreichen Sie unsere Hausarztpraxis Zürich-Altstetten unter 044 244 09 99. " : "") + "Ausserhalb der Öffnungszeiten hilft das AERZTEFON des Kantons Zürich unter 0800 33 66 55 (gratis, rund um die Uhr). Bei Lebensgefahr wählen Sie 144."
+    "a": "Ausserhalb der Öffnungszeiten hilft das AERZTEFON des Kantons Zürich unter 0800 33 66 55 (gratis, rund um die Uhr). Bei Lebensgefahr wählen Sie 144."
   },
   {
     "q": "Ich bin plötzlich krank. Bekomme ich kurzfristig einen Termin?",
@@ -33,8 +33,8 @@ export const HOME_FAQ = [
   },
   {
     "q": "Welche Untersuchungen machen Sie direkt in der Praxis?",
-    "a": LONG_TERM_ECG_AND_LAB_TIME
-      ? "Im Praxislabor untersuchen wir Blut und Urin; viele Resultate wie CRP, Blutbild oder Blutzucker liegen nach etwa 10 bis 15 Minuten vor. Zudem machen wir Ruhe- und Langzeit-EKG sowie Lungenfunktionstests (Spirometrie). Für Röntgenbilder melden wir Sie direkt bei einem Radiologie-Institut an."
+    "a": LONG_TERM_ECG
+      ? "Im Praxislabor untersuchen wir Blut und Urin; viele Resultate liegen noch während der Konsultation vor. Zudem machen wir Ruhe- und Langzeit-EKG sowie Lungenfunktionstests (Spirometrie). Für Röntgenbilder melden wir Sie direkt bei einem Radiologie-Institut an."
       : "Im Praxislabor untersuchen wir Blut und Urin; viele Resultate liegen noch während der Konsultation vor. Zudem machen wir EKG und Lungenfunktionstests (Spirometrie). Für Röntgenbilder melden wir Sie direkt bei einem Radiologie-Institut an."
   },
   {

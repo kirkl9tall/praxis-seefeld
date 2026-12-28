@@ -1,6 +1,6 @@
 /* Doctors: name, title, languages and text exactly as approved by the practice.
    "title" gets " | <name of the practice>" added on the page. Server components only. */
-import { SHOW_ZAHRAN, ZAHRAN_TEACHING_DOCTOR } from './switches';
+import { SHOW_ZAHRAN } from './switches';
 
 const ALL_DOCTORS = [
   {
@@ -17,7 +17,8 @@ const ALL_DOCTORS = [
     "serviceSlugs": [
       "akutsprechstunde",
       "vorsorge-checkup",
-      "labor"
+      "labor",
+      "verkehrsmedizin"
     ]
   },
   {
@@ -42,9 +43,7 @@ const ALL_DOCTORS = [
     "initials": "AZ",
     "photo": "/images/team/amin-zahran.webp",
     "languages": "Deutsch, Arabisch",
-    "bio": "Dr. med. Amin Zahran ist Facharzt für Allgemeine Innere Medizin mit eidgenössischem Facharzttitel seit 2004 und besitzt den Fähigkeitsausweis Praxislabor (KHM)." +
-      (ZAHRAN_TEACHING_DOCTOR ? " Als Lehrarzt bildet er angehende Hausärztinnen und Hausärzte aus." : "") +
-      " In der Sprechstunde betreut er Erwachsene umfassend – von akuten Beschwerden über chronische Krankheiten bis zur Vorsorge. Sprachen: Deutsch, Arabisch.",
+    "bio": "Dr. med. Amin Zahran ist Facharzt für Allgemeine Innere Medizin mit eidgenössischem Facharzttitel seit 2004 und besitzt den Fähigkeitsausweis Praxislabor (KHM). In der Sprechstunde betreut er Erwachsene umfassend – von akuten Beschwerden über chronische Krankheiten bis zur Vorsorge. Sprachen: Deutsch, Arabisch.",
     "title": "Dr. med. Amin Zahran",
     "metaDesc": "Dr. med. Amin Zahran, Facharzt für Allgemeine Innere Medizin in Zürich-Seefeld: akute und chronische Krankheiten, Vorsorge. Sprechstunde nur mit Termin.",
     "serviceSlugs": [

@@ -92,11 +92,6 @@ export default function NaturmedizinModal({ onClose }) {
                       </div>
                     </div>
 
-                    <div style={{ textAlign: 'right' }}>
-                      <span style={{ display: 'inline-block', padding: '4px 12px', borderRadius: '12px', fontSize: '13px', fontWeight: 700, color: 'var(--teal-dark, #15366C)', background: '#EBF5FC', border: '1px solid #D6EAF5', whiteSpace: 'nowrap' }}>
-                        {item.price}
-                      </span>
-                    </div>
                   </div>
 
                   <p style={{ fontSize: 13.5, lineHeight: 1.6, color: 'var(--text-light, #2a4a72)', margin: 0 }}>
