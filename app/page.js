@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE, FEATURES } from '@/data/siteData';
-import { SERVICES_INTRO } from '@/data/services';
+import { SERVICES_INTRO, SERVICE_GROUPS } from '@/data/services';
+import { ARTICLES } from '@/data/articles';
 import { HOME_FAQ } from '@/data/homeFaq';
 import { TEAM } from '@/data/team';
 import { SHOW_MED_ESTHEC } from '@/data/switches';
@@ -10,10 +11,12 @@ import { pageMeta } from '@/data/pageMeta';
 import JsonLd from '@/components/JsonLd';
 import FadeIn from '@/components/FadeIn';
 import SectionTitle from '@/components/SectionTitle';
-import MedicalHero from '@/components/MedicalHero';
+import HeroSection from '@/components/HeroSection';
 import PhotoSlider from '@/components/PhotoSlider';
 import AboutDialog from '@/components/AboutDialog';
-import ServiceGroups from '@/components/ServiceGroups';
+import ServiceStage from '@/components/ServiceStage';
+import ArticleTile from '@/components/ArticleTile';
+import { ICONS } from '@/components/serviceIcons';
 import LongevityIsland from '@/components/LongevityIsland';
 import FaqList from '@/components/FaqList';
 import MapEmbed from '@/components/MapEmbed';
@@ -71,48 +74,25 @@ export default function HomePage() {
       <JsonLd data={websiteSchema} />
       <JsonLd data={faqSchema} />
 
-      {/* ══════════ HERO ══════════ */}
-      <section id="hero" className="hero">
-        <div className="heroOrb1" /><div className="heroOrb2" /><div className="heroDots" />
-        <div className="heroInner">
-          <div className="heroGrid">
-            <div className="heroContent">
-              <div className="heroBadges">
-                <div className="heroBadge"><span className="heroBadgeDot" />IHRE GESUNDHEIT IM FOKUS</div>
-                <div className="heroBadge"><span className="heroBadgeDot heroBadgeDotBlue" />SCHNELLE ONLINE- &amp; TELEFONISCHE TERMINVERGABE</div>
-              </div>
-              <h1 className="heroTitle">Ihre Hausarztpraxis in Zürich-Seefeld</h1>
-              <p className="heroTitleAccent">Neue Patienten willkommen</p>
-              <p className="heroDesc">Ihr persönlicher medizinischer Ansprechpartner im Herzen von Zürich-Seefeld an der Seefeldstrasse 187. Wir bieten Ihnen hausärztliche Grundversorgung, präventive Medizin und individuelle Beratung in vertrauensvoller Atmosphäre.</p>
-              <div className="heroBtns">
-                <a href={SITE.bookingUrl} {...newTab} className="btn btnPrimary btnLarge"><CalendarIcon /> Termin vereinbaren</a>
-                <a href={`tel:${SITE.phoneTel}`} className="btn btnSecondary"><PhoneIcon /> {SITE.phone}</a>
-              </div>
-              <p className="heroNote">{SITE.hoursNote}</p>
-            </div>
-            <div className="heroVisual">
-              <MedicalHero />
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* ══════════ FEATURES ══════════ */}
-      <section className="features">
-        <div className="featuresInner">
-          <div className="featuresGrid">
-            {FEATURES.map((f, i) => (
-              <FadeIn key={f.label} delay={i * 0.1}>
-                <div className="featureCard">
-                  <div className="featureEmoji" aria-hidden="true">{f.emoji}</div>
-                  <div className="featureLabel">{f.label}</div>
-                  <div className="featureSub">{f.sub}</div>
-                  <div className="featureDesc">{f.desc}</div>
+      <section className="features" aria-label="Das finden Sie bei uns">
+        <ul className="featuresInner" role="list">
+          {FEATURES.map((f) => {
+            const Icon = ICONS[f.icon];
+            return (
+              <li key={f.label}>
+                <Icon size={30} strokeWidth={1.6} aria-hidden="true" />
+                <div>
+                  <h2>{f.label}</h2>
+                  <p className="featureSub">{f.sub}</p>
+                  <p>{f.desc}</p>
                 </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       {/* ══════════ ABOUT ══════════ */}
@@ -152,11 +132,10 @@ export default function HomePage() {
       <section id="services" className="services" aria-labelledby="services-title">
         <div className="servicesInner">
           <div className="servicesHeader">
-            <div className="servicesEyebrow"><span className="servicesEyebrowDot" />Was wir bieten</div>
             <h2 id="services-title" className="servicesTitle">Unsere Leistungen</h2>
             <p className="servicesIntro">{SERVICES_INTRO}</p>
           </div>
-          <ServiceGroups level={3} />
+          <ServiceStage groups={SERVICE_GROUPS} />
           <div className="servicesAll">
             <Link href="/leistungen" className="btn btnOutline">Alle Leistungen ansehen <ArrowRightIcon /></Link>
           </div>
@@ -222,6 +201,19 @@ export default function HomePage() {
           </div>
           <div className="sectionMore">
             <Link href="/team" className="btn btnOutline">Unser Ärzteteam kennenlernen →</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════ RATGEBER ══════════ */}
+      <section className="homeBlog" aria-labelledby="home-blog-title">
+        <div className="blogInner">
+          <div className="homeBlogHead">
+            <h2 id="home-blog-title">Aus unserem Ratgeber</h2>
+            <Link href="/ratgeber" className="btn btnOutline">Alle Beiträge lesen <ArrowRightIcon /></Link>
+          </div>
+          <div className="tileRow">
+            {ARTICLES.slice(0, 3).map((a) => <ArticleTile key={a.slug} article={a} Heading="h3" />)}
           </div>
         </div>
       </section>

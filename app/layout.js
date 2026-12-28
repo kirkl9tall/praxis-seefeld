@@ -1,5 +1,6 @@
 import '@/styles/globals.css';
 import '@/styles/components.css';
+import '@/styles/sections.css';
 import { Playfair_Display, Source_Sans_3 } from 'next/font/google';
 import { SITE } from '@/data/siteData';
 import SiteHeader from '@/components/SiteHeader';

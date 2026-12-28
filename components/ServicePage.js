@@ -4,14 +4,17 @@ import { SITE } from '@/data/siteData';
 import { SERVICES, getServices } from '@/data/services';
 import { SERVICE_TEXTS } from '@/data/serviceTexts';
 import { TEAM } from '@/data/team';
+import { articlesFor } from '@/data/articles';
 import { CLINIC, breadcrumb } from '@/data/clinicSchema';
 import JsonLd from '@/components/JsonLd';
+import { ServiceRail, ServicePager } from '@/components/ServiceNav';
 import BookingBox from '@/components/BookingBox';
 
 /* One layout for every service page, also for /verkehrsmedizin */
 export default function ServicePage({ slug }) {
   const service = SERVICES.find((s) => s.slug === slug);
   const { h1, sections, when, faqs, relatedSlugs = [], metaDesc } = SERVICE_TEXTS[slug];
+  const articles = articlesFor(slug);
   const doctors = TEAM.filter((d) => d.serviceSlugs.includes(slug));
 
   const serviceSchema = {
@@ -35,6 +38,7 @@ export default function ServicePage({ slug }) {
         <Link href="/leistungen" className="innerBack">← Alle Leistungen</Link>
         <h1>{h1}</h1>
         <p>{service.text}</p>
+        <ServiceRail slug={slug} />
       </div>
 
       <div className="innerCard">
@@ -81,6 +85,17 @@ export default function ServicePage({ slug }) {
           </section>
         )}
 
+        {articles.length > 0 && (
+          <section className="innerSection">
+            <h2>Aus unserem Ratgeber</h2>
+            <div className="innerLinks">
+              {articles.map((a) => (
+                <Link key={a.slug} href={`/ratgeber/${a.slug}`} className="innerLink"><strong>{a.title}</strong><span>{a.intro}</span></Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <BookingBox />
 
         <section className="innerRelated">
@@ -95,6 +110,7 @@ export default function ServicePage({ slug }) {
           </div>
         </section>
       </div>
+      <ServicePager slug={slug} />
     </main>
   );
 }

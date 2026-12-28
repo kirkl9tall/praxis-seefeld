@@ -43,6 +43,7 @@ export const NAV_LINKS = [
   { label: 'Leistungen', href: '/leistungen' },
   { label: 'Über uns', href: '/#about' },
   { label: 'Team', href: '/team' },
+  { label: 'Ratgeber', href: '/ratgeber' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Kontakt', href: '/#contact' },
 ];
@@ -60,12 +61,12 @@ export const FOOTER_PARTNERS = [
 ];
 
 export const FEATURES = [
-  { label: 'Diagnostik', sub: 'Direkt in der Praxis', emoji: '🩺', desc: 'Labor, EKG und Lungenfunktionstest direkt in der Praxis. Für Röntgenbilder melden wir Sie bei einem Radiologie-Institut an.' },
-  { label: 'Praxislabor', sub: 'Schnelle Ergebnisse', emoji: '🔬', desc: 'Blut- und Urinuntersuchungen; viele Resultate liegen noch während der Konsultation vor.' },
+  { label: 'Diagnostik', sub: 'Direkt in der Praxis', icon: 'stethoscope', desc: 'Labor, EKG und Lungenfunktionstest direkt in der Praxis. Für Röntgenbilder melden wir Sie bei einem Radiologie-Institut an.' },
+  { label: 'Praxislabor', sub: 'Schnelle Ergebnisse', icon: 'microscope', desc: 'Blut- und Urinuntersuchungen; viele Resultate liegen noch während der Konsultation vor.' },
   SHOW_PRAXISAPOTHEKE
-    ? { label: 'Praxisapotheke', sub: 'Direkt vor Ort', emoji: '💊', desc: 'Verordnete Medikamente direkt in der Praxis beziehen.' }
-    : { label: 'Impfungen', sub: 'Beratung & Kontrolle', emoji: '💉', desc: 'Impfberatung, Kontrolle des Impfausweises, Grippe- und Auffrischimpfungen.' },
-  { label: 'Prävention', sub: 'Vorsorge & Beratung', emoji: '🛡️', desc: 'Individuelle Gesundheitsberatung und Vorsorgeuntersuchungen für Ihr Wohlbefinden.' },
+    ? { label: 'Praxisapotheke', sub: 'Direkt vor Ort', icon: 'pill', desc: 'Verordnete Medikamente direkt in der Praxis beziehen.' }
+    : { label: 'Impfungen', sub: 'Beratung & Kontrolle', icon: 'syringe', desc: 'Impfberatung, Kontrolle des Impfausweises, Grippe- und Auffrischimpfungen.' },
+  { label: 'Prävention', sub: 'Vorsorge & Beratung', icon: 'shield', desc: 'Individuelle Gesundheitsberatung und Vorsorgeuntersuchungen für Ihr Wohlbefinden.' },
 ];
 
 export const NATURMEDIZIN = [
