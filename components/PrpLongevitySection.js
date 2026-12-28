@@ -430,26 +430,8 @@ export default function PrpLongevitySection({ onOpenModal }) {
   const prpSchema = {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
-    'name': 'Hausarztpraxis am Seefeld Zürich – PRP-Therapie & Longevity Zentrum',
-    'url': 'https://www.praxis-seefeld.ch/#naturmedizin',
-    'telephone': '+41 44 422 24 13',
-    'image': 'https://www.praxis-seefeld.ch/og-image.jpg',
-    'priceRange': 'CHF',
-    'openingHoursSpecification': [
-      {
-        '@type': 'OpeningHoursSpecification',
-        'dayOfWeek': ['Monday', 'Tuesday', 'Thursday', 'Friday'],
-        'opens': '08:30',
-        'closes': '18:00'
-      }
-    ],
-    'address': {
-      '@type': 'PostalAddress',
-      'streetAddress': 'Seefeldstrasse 187',
-      'addressLocality': 'Zürich Seefeld',
-      'postalCode': '8008',
-      'addressCountry': 'CH'
-    },
+    '@id': `${SITE.url}/#clinic`,
+    'name': SITE.name,
     'medicalService': [
       {
         '@type': 'MedicalTherapy',

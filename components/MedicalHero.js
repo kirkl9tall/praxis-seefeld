@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import Heart from 'lucide-react/dist/esm/icons/heart.mjs';
 import Activity from 'lucide-react/dist/esm/icons/activity.mjs';
 import ScanLine from 'lucide-react/dist/esm/icons/scan-line.mjs';
@@ -28,75 +29,16 @@ const pt = (r, d) => ({
 
 /* ── 9 nodes at 40° intervals for Seefeld ── */
 const NODES = [
-  { idx: 0, slug: 'herzuntersuchung', angle: -90, Icon: Heart, label: 'Herzuntersuchung' },
-  { idx: 1, slug: 'lungenuntersuchungen', angle: -50, Icon: Activity, label: 'Lungenuntersuchung' },
-  { idx: 2, slug: 'roentgenuntersuchung', angle: -10, Icon: ScanLine, label: 'Röntgenabklärung' },
-  { idx: 3, slug: 'ohrenspuelung', angle: 30, Icon: Ear, label: 'Ohrenspülung' },
-  { idx: 4, slug: 'fahreignungsabklaerung', angle: 70, Icon: Award, label: 'Fahreignung' },
-  { idx: 5, slug: 'eisenmangel', angle: 110, Icon: Droplets, label: 'Eisenmangel' },
-  { idx: 6, slug: 'labor', angle: 150, Icon: FlaskConical, label: 'Laboranalysen' },
-  { idx: 7, slug: 'therapien', angle: 190, Icon: Stethoscope, label: 'Therapien' },
-  { idx: 8, slug: 'vorsorge-checkup', angle: 230, Icon: ClipboardCheck, label: 'Vorsorge & Check-up' },
+  { href: '/leistungen/herzuntersuchung', angle: -90, Icon: Heart, label: 'EKG & Herzuntersuchung' },
+  { href: '/leistungen/lungenuntersuchungen', angle: -50, Icon: Activity, label: 'Lungenfunktion' },
+  { href: '/leistungen/roentgenuntersuchung', angle: -10, Icon: ScanLine, label: 'Röntgen: Zuweisung' },
+  { href: '/leistungen/ohrenspuelung', angle: 30, Icon: Ear, label: 'Ohrenspülung' },
+  { href: '/verkehrsmedizin', angle: 70, Icon: Award, label: 'Verkehrsmedizin' },
+  { href: '/leistungen/eisenmangel', angle: 110, Icon: Droplets, label: 'Eisenmangel' },
+  { href: '/leistungen/labor', angle: 150, Icon: FlaskConical, label: 'Praxislabor' },
+  { href: '/leistungen/therapien', angle: 190, Icon: Stethoscope, label: 'Therapien' },
+  { href: '/leistungen/vorsorge-checkup', angle: 230, Icon: ClipboardCheck, label: 'Vorsorge & Check-up' },
 ];
-
-/* ── Focus, Center and Mega-Zoom Service Card in Marquee ── */
-export function focusServiceCard(slug) {
-  if (typeof window === 'undefined') return;
-
-  const section = document.getElementById('services');
-  if (section) {
-    const yOffset = -50;
-    const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
-    window.scrollTo({ top: y, behavior: 'smooth' });
-  }
-
-  // Clear existing active zoom or resume timers
-  clearTimeout(window._cardZoomTimeout);
-  clearTimeout(window._marqueeResumeTimeout);
-
-  setTimeout(() => {
-    const card = document.getElementById(`service-card-${slug}`) || document.querySelector(`[data-service-slug="${slug}"]`);
-    const track = document.querySelector('.marqueeTrack') || document.querySelector('.servicesMarqueeTrack');
-    const container = document.querySelector('.marqueeContainer') || document.querySelector('.servicesMarqueeContainer');
-
-    document.querySelectorAll('.cardMegaZoom').forEach(el => el.classList.remove('cardMegaZoom'));
-    document.querySelectorAll('.serviceCardHighlight').forEach(el => el.classList.remove('serviceCardHighlight'));
-
-    if (card && track && container) {
-      track.style.animation = 'none';
-
-      const containerWidth = container.clientWidth;
-      const cardCenter = card.offsetLeft + (card.offsetWidth / 2);
-      const targetTranslateX = (containerWidth / 2) - cardCenter;
-
-      track.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
-      track.style.transform = `translateX(${targetTranslateX}px)`;
-
-      // Trigger Mega Zoom and attractive hover effect (enlarges x2)
-      card.classList.add('cardMegaZoom');
-
-      // Keep effect for exactly 1 second (1000ms), then return to normal!
-      window._cardZoomTimeout = setTimeout(() => {
-        card.classList.remove('cardMegaZoom');
-
-        // Resume smooth marquee scrolling
-        window._marqueeResumeTimeout = setTimeout(() => {
-          if (track) {
-            track.style.transition = '';
-            track.style.animation = '';
-            track.style.transform = '';
-          }
-        }, 500);
-      }, 1000);
-    } else if (card) {
-      card.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-      card.classList.add('cardMegaZoom');
-      window._cardZoomTimeout = setTimeout(() => {
-        card.classList.remove('cardMegaZoom');
-      }, 1000);
-    }
-  }, 350);
-}
 
 /* labelStyle – Glassmorphic tooltip directly above the icon circle */
 function labelStyle(isHovered) {
@@ -128,17 +70,8 @@ function labelStyle(isHovered) {
   };
 }
 
-export default function MedicalHero({ onNodeClick }) {
+export default function MedicalHero() {
   const [hov, setHov] = useState(null);
-
-  const handleNodeClick = (e, slug, idx) => {
-    e.preventDefault();
-    if (onNodeClick) {
-      onNodeClick(slug, idx);
-    } else {
-      focusServiceCard(slug);
-    }
-  };
 
   return (
     <div className="clinicalFloatCanvas" style={{ position: 'relative', width: '100%', maxWidth: S, aspectRatio: '1 / 1' }}>
@@ -174,8 +107,13 @@ export default function MedicalHero({ onNodeClick }) {
         
         /* Pause orbit rotation on hover */
         .clinicalFloatCanvas:hover .orbitingWrapper,
-        .clinicalFloatCanvas:hover .counterOrbitingWrapper {
+        .clinicalFloatCanvas:hover .counterOrbitingWrapper,
+        .clinicalFloatCanvas:focus-within .orbitingWrapper,
+        .clinicalFloatCanvas:focus-within .counterOrbitingWrapper {
           animation-play-state: paused !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .orbitingWrapper, .counterOrbitingWrapper { animation: none; }
         }
       `}</style>
 
@@ -200,7 +138,7 @@ export default function MedicalHero({ onNodeClick }) {
 
         {/* Central photo */}
         <image
-          href="/images/banner.webp"
+          href="/images/arzt-mit-stethoskop.webp"
           x={CX - IR}
           y={CY - IR}
           width={IR * 2}
@@ -255,13 +193,13 @@ export default function MedicalHero({ onNodeClick }) {
           const delay = `${.26 + i * .07}s`;
 
           return (
-            <a key={i}
-              href={`#service-card-${n.slug}`}
+            <Link key={n.href}
+              href={n.href}
               className="iconNodeContainer"
               onMouseEnter={() => setHov(i)}
               onMouseLeave={() => setHov(null)}
-              onClick={(e) => handleNodeClick(e, n.slug, n.idx)}
-              aria-label={`Zum Service ${n.label}`}
+              onFocus={() => setHov(i)}
+              onBlur={() => setHov(null)}
               style={{
                 /* exactly centered on the computed node point */
                 position: 'absolute',
@@ -312,7 +250,7 @@ export default function MedicalHero({ onNodeClick }) {
                   </span>
                 </div>
               </div>
-            </a>
+            </Link>
           );
         })}
       </div>

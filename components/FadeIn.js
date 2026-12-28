@@ -3,9 +3,11 @@ import { useRef, useState, useEffect } from 'react';
 
 export default function FadeIn({ children, delay = 0, className = '', style = {} }) {
   const ref = useRef(null);
+  const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
@@ -15,7 +17,7 @@ export default function FadeIn({ children, delay = 0, className = '', style = {}
           obs.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.05 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -24,11 +26,12 @@ export default function FadeIn({ children, delay = 0, className = '', style = {}
   return (
     <div
       ref={ref}
-      className={className}
+      className={`fadeIn ${className}`.trim()}
       style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(28px)',
-        transition: `opacity .65s ease ${delay}s, transform .65s ease ${delay}s`,
+        opacity: !mounted ? 1 : (visible ? 1 : 0),
+        transform: !mounted ? 'none' : (visible ? 'translateY(0)' : 'translateY(24px)'),
+        transition: mounted ? `opacity .55s ease ${delay}s, transform .55s ease ${delay}s` : 'none',
+        willChange: mounted && !visible ? 'opacity, transform' : 'auto',
         ...style,
       }}
     >
