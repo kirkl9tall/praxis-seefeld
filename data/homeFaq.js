@@ -43,6 +43,6 @@ export const HOME_FAQ = [
   },
   {
     "q": "Wie komme ich zur Praxis?",
-    "a": "Mit dem Tram 2 oder 4 bis Fröhlichstrasse oder Höschgasse – von dort sind es wenige Gehminuten. Die Bahnhöfe Stadelhofen und Tiefenbrunnen sind in der Nähe."
+    "a": "Mit dem Tram 11 oder 15 bis Wildbachstrasse – von dort sind es wenige Gehminuten. Die Bahnhöfe Stadelhofen und Tiefenbrunnen sind in der Nähe."
   }
 ];
