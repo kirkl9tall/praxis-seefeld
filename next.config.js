@@ -43,12 +43,22 @@ const BOOKING = 'https://app.arzt-direkt.de/hausarztpraxis-zuerich/booking';
 const NO_WWW = [{ type: 'host', value: 'praxis-seefeld.ch' }];
 const RULES = [...MOVED, ...MOVED_IMAGES];
 
+/* Basic protection, sent with every page */
+const SECURITY_HEADERS = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
   /* middleware.js removes the slash, so an old address with a slash also needs one step only */
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
+  async headers() {
+    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+  },
   async redirects() {
     return [
       { source: '/news/online-terminverinbarung', destination: BOOKING, permanent: true },
