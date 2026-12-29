@@ -1,6 +1,6 @@
 /* Texts of the service pages: main text, FAQ, title and description.
    The wording is approved by the practice, so do not rephrase it here.
-   "title" gets " | <name of the practice>" added on the page.
+   "title" gets " | <name of the practice>" added on the page, "longTitle" stands alone.
    Import this file in server components only, so the texts stay out of the browser code. */
 
 export const SERVICE_TEXTS = {
@@ -137,7 +137,7 @@ export const SERVICE_TEXTS = {
   "ohrenspuelung": {
     "h1": "Ohrenspülung in Zürich-Seefeld",
     "title": "Ohrenspülung Zürich-Seefeld",
-    "metaDesc": "Ohr verstopft? Schonende Ohrenspülung mit körperwarmem Wasser in der Hausarztpraxis in Zürich-Seefeld. Kontrolle vor der Spülung, nur mit Termin.",
+    "metaDesc": "Ohr verstopft? Schonende Ohrenspülung und Ohrenreinigung mit körperwarmem Wasser in der Hausarztpraxis in Zürich-Seefeld. Sprechstunde nur mit Termin.",
     "sections": [
       {
         "heading": "Was ist das?",
@@ -157,6 +157,10 @@ export const SERVICE_TEXTS = {
       }
     ],
     "faqs": [
+      {
+        "q": "Machen Sie eine Ohrenreinigung in der Praxis?",
+        "a": "Ja. Wir prüfen zuerst mit dem Otoskop, ob Ohrenschmalz die Ursache ist, und spülen den Gehörgang dann schonend mit körperwarmem Wasser aus."
+      },
       {
         "q": "Ist die Ohrenspülung schmerzhaft?",
         "a": "In der Regel nicht. Wir spülen mit körperwarmem Wasser und schonend; das dauert nur wenige Minuten."
@@ -199,11 +203,15 @@ export const SERVICE_TEXTS = {
         "text": "Im Praxislabor in Zürich-Seefeld messen wir Ihr Ferritin, den Eisenspeicher, und das Blutbild. Wir suchen auch nach der Ursache des Mangels. Oft genügen Eisentabletten. Reichen sie nicht aus oder vertragen Sie sie nicht, ist eine Eiseninfusion eine gute Möglichkeit: Das Eisen wird direkt in die Vene gegeben und füllt die Speicher rasch auf. Die Infusion dauert etwa 15 bis 30 Minuten; danach bleiben Sie zur Sicherheit noch kurz in der Praxis. Nach einigen Wochen kontrollieren wir die Werte erneut."
       },
       {
-        "heading": "Kosten",
+        "heading": "Kosten: Was kostet eine Eiseninfusion?",
         "text": "Bei nachgewiesenem Eisenmangel und ärztlicher Indikation bezahlt die Grundversicherung die Abklärung und die Infusion. Wir besprechen das vorher mit Ihnen."
       }
     ],
     "faqs": [
+      {
+        "q": "Kann ich die Eiseninfusion beim Hausarzt machen?",
+        "a": "Ja. In unserer Hausarztpraxis in Zürich-Seefeld klären wir den Eisenmangel im Praxislabor ab und geben die Infusion nach ärztlicher Indikation direkt in der Praxis."
+      },
       {
         "q": "Brauche ich bei Eisenmangel immer eine Infusion?",
         "a": "Nein. Oft genügen Eisentabletten. Eine Infusion kommt infrage, wenn Tabletten nicht ausreichen oder Sie sie nicht vertragen."
@@ -342,7 +350,7 @@ export const SERVICE_TEXTS = {
   },
   "lungenuntersuchungen": {
     "h1": "Lungenfunktionstest (Spirometrie) in Zürich-Seefeld",
-    "title": "Spirometrie Zürich-Seefeld",
+    "title": "Lungenfunktionstest in Seefeld",
     "metaDesc": "Lungenfunktionstest (Spirometrie) in Zürich-Seefeld bei Husten, Atemnot oder Verdacht auf Asthma und COPD. Dauer rund 15 Minuten, nur mit Termin.",
     "sections": [
       {
@@ -533,7 +541,7 @@ export const SERVICE_TEXTS = {
   },
   "verkehrsmedizin": {
     "h1": "Verkehrsmedizinische Untersuchung in Zürich-Seefeld",
-    "title": "Verkehrsmedizin in Seefeld",
+    "longTitle": "Verkehrsmedizinische Untersuchung in Zürich-Seefeld",
     "metaDesc": "Verkehrsmedizinische Untersuchung der Stufen 1 bis 3 in Zürich-Seefeld: Kontrolle ab 75 Jahren und für Berufschauffeure. Untersuchung nur mit Termin.",
     "sections": [
       {

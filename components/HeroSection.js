@@ -28,7 +28,7 @@ export default function HeroSection() {
       <div className="heroPhoto">
         <div className="heroPhotoEdge" />
         <div className="heroPhotoCut">
-          <Image src="/images/arzt-mit-stethoskop.webp" alt="Arzt im weissen Kittel mit Stethoskop in der Hand" fill priority sizes="(max-width: 900px) 100vw, 56vw" />
+          <Image src="/images/arzt-mit-stethoskop.webp" alt="Arzt im weissen Kittel mit Stethoskop in der Hand" fill priority fetchPriority="high" sizes="(max-width: 900px) 100vw, 56vw" />
         </div>
       </div>
 
