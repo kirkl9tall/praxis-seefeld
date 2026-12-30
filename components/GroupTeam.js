@@ -12,11 +12,13 @@ export default function GroupTeam({ Heading = 'h2' }) {
       <ul className="groupTeamList" role="list">
         {GROUP_TEAM.map((d) => (
           <li key={d.url}>
-            <Image src={d.photo} alt="" width={220} height={220} loading="lazy" sizes="110px" />
+            {d.photo
+              ? <Image src={d.photo} alt="" width={220} height={220} loading="lazy" sizes="110px" />
+              : <span className="groupTeamInitials" aria-hidden="true">{d.initials}</span>}
             <p>
               <a href={d.url} target="_blank" rel="noopener noreferrer">{d.name}</a>
-              <span>{d.role}</span>
-              <span>Sprachen: {d.languages}</span>
+              {d.role && <span>{d.role}</span>}
+              {d.languages && <span>Sprachen: {d.languages}</span>}
               <span><strong>Sprechstunde in: {d.places}</strong></span>
             </p>
           </li>
