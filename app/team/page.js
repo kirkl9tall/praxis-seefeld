@@ -5,6 +5,7 @@ import { breadcrumb } from '@/data/clinicSchema';
 import { pageMeta } from '@/data/pageMeta';
 import JsonLd from '@/components/JsonLd';
 import BookingBox from '@/components/BookingBox';
+import GroupTeam from '@/components/GroupTeam';
 
 export const metadata = pageMeta({
   title: 'Ärzte in Zürich-Seefeld',
@@ -35,6 +36,7 @@ export default function TeamPage() {
             </Link>
           ))}
         </div>
+        <GroupTeam />
         <BookingBox />
       </div>
     </main>
