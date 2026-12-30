@@ -12,7 +12,7 @@ const BLOCKS = [
   '.contactCard', '.contactHours', '.mapWrap', '.prpSectionHeader', '.prpFilterBar', '.prpCard',
   '.serviceGroupTitle', '.serviceCard', '.serviceDetails', '.bookingBox', '.innerPhoto', '.innerSection',
   '.innerFaq > h2', '.innerFaqItem', '.innerRelated > h2', '.innerLink', '.pager > *', '.blogNews h2', '.blogNews li',
-  '.articleBody > *', '.articleMore > h2', '.teamListItem', '.doctorIntro', '.footerGrid > *',
+  '.articleBody > *', '.articleMore > h2', '.teamListItem', '.groupTeamHead', '.groupTeamList > li', '.doctorIntro', '.footerGrid > *',
 ].join(', ');
 
 /* place: 0 at the left edge of the screen, 1 at the right edge */

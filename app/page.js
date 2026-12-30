@@ -1,3 +1,4 @@
+import GroupTeam from '@/components/GroupTeam';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE, FEATURES } from '@/data/siteData';
@@ -199,6 +200,7 @@ export default function HomePage() {
               </FadeIn>
             ))}
           </div>
+          <GroupTeam Heading="h3" />
           <div className="sectionMore">
             <Link href="/team" className="btn btnOutline">Unser Ärzteteam kennenlernen →</Link>
           </div>
