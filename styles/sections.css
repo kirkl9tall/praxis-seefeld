@@ -327,3 +327,7 @@ h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
   .heroWater svg, .stageGroup.isShown, .panel.isOpen .panelBody, .mosaic .tile { animation: none !important; }
   .panel, .stageTabs button::after, .tilePhoto img, .pager img, .quick svg { transition: none; }
 }
+
+/* Blocks that wait below the screen for their entrance (components/ScrollMotion.js) */
+[data-waiting] { opacity: 0; }
+@media print { [data-waiting] { opacity: 1; } }
