@@ -1665,7 +1665,6 @@ html { scroll-padding-top: 100px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fadeIn { opacity: 1 !important; transform: none !important; transition: none !important; }
   .sliderTrack, .serviceCard, .teamCard, .btn { transition: none; }
 }
 

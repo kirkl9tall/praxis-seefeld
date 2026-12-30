@@ -8,6 +8,7 @@ import SiteFooter from '@/components/SiteFooter';
 import StickyMobileCTA from '@/components/StickyMobileCTA';
 import CookieConsent from '@/components/CookieConsent';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
+import ScrollMotion from '@/components/ScrollMotion';
 
 /* The fonts are served from our own domain */
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
@@ -61,6 +62,7 @@ export default function RootLayout({ children }) {
         {children}
         <SiteFooter />
         <StickyMobileCTA />
+        <ScrollMotion />
       </body>
     </html>
   );

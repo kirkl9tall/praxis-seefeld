@@ -102,7 +102,7 @@ export default function HomePage() {
             <FadeIn className="aboutVisual">
               <PhotoSlider photos={SITE.praxisPhotos} />
             </FadeIn>
-            <FadeIn delay={0.2} className="aboutText">
+            <FadeIn className="aboutText">
               <p className="sectionSub">Über unsere Praxis</p>
               <h2 className="sectionH2 aboutTitle">Praxislabor, EKG und Lungenfunktionstest direkt in der Praxis</h2>
               <p>In unserer Praxis bieten wir Ihnen eine umfassende, auf Ihre individuellen Bedürfnisse abgestimmte Betreuung. Unser Team legt grössten Wert auf persönliche Betreuung, Vertrauen und Prävention.</p>
@@ -187,7 +187,7 @@ export default function HomePage() {
           <p className="teamDesc">Unsere Ärzte nehmen sich Zeit für Ihre Gesundheit – von der akuten Beschwerde bis zur Vorsorge.</p>
           <div className="teamGrid">
             {TEAM.map((d, i) => (
-              <FadeIn key={d.slug} delay={i * 0.1}>
+              <FadeIn key={d.slug}>
                 <Link href={`/team/${d.slug}`} className="teamCard teamCardClickable">
                   <Image src={d.photo} alt={d.name} className="teamPhoto" width={400} height={400} sizes="(max-width: 600px) 60vw, 280px" loading="lazy" />
                   <h3>{d.name}</h3>
