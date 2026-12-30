@@ -29,8 +29,7 @@ export const GROUP_TEAM = [
     photo: '/images/team/jamil-alsaaydeh.webp',
     url: `${PROFILE}/dr-jamil-alsaaydeh`,
   },
-  /* Two colleagues in Wald. Full name, title and languages are not confirmed yet, so only the name is
-     shown, with initials instead of a photo. Add the rest as soon as the practice confirms it. */
-  { name: 'Mariem', initials: 'M', places: 'Wald ZH', url: 'https://praxis-felsenau.ch/aerzte/dr-mariem' },
-  { name: 'Fedi Farah', initials: 'FF', places: 'Wald ZH', url: 'https://praxis-felsenau.ch/aerzte/dr-fedi-farah' },
+  /* Mariem works in Wald. Full name, title and languages are not confirmed yet, so only the name is
+     shown, with an icon instead of a photo. Add the rest as soon as the practice confirms it. */
+  { name: 'Mariem', places: 'Wald ZH', url: 'https://praxis-felsenau.ch/aerzte/dr-mariem' },
 ];
