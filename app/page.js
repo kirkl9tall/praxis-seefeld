@@ -148,24 +148,17 @@ export default function HomePage() {
 
       {/* ══════════ MED-ESTHEC BANNER ══════════ */}
       {SHOW_MED_ESTHEC && (
-        <section className="medEsthec">
-          <div className="medEsthecInner">
-            <FadeIn className="medEsthecContent">
-              <div className="medEsthecLogoWrap">
-                <Image src="/images/medesthec-logo.webp" alt="Med-Esthec" className="medEsthecLogo" width={340} height={340} sizes="170px" />
-              </div>
-              <div className="medEsthecText">
-                <p className="medEsthecSub">Auch in unserer Praxis</p>
-                <h2 className="medEsthecTitle">Ästhetische Medizin</h2>
-                <p className="medEsthecDesc">
-                  Hautverjüngung, Faltenbehandlung, PRP-Therapie und mehr – professionelle ästhetische Behandlungen direkt in unserer Praxis in Zürich-Seefeld.
-                </p>
-                <a href="https://www.med-esthec.ch" {...newTab} className="btn btnMedEsthec">
-                  Mehr über Med-Esthec erfahren <ArrowRightIcon />
-                </a>
-              </div>
-            </FadeIn>
-          </div>
+        <section className="partner" aria-labelledby="partner-title">
+          <FadeIn className="partnerCard">
+            <Image src="/images/medesthec-logo.webp" alt="Med-Esthec" width={132} height={132} sizes="132px" loading="lazy" />
+            <div>
+              <h2 id="partner-title">Ästhetische Medizin</h2>
+              <p>
+              Hautverjüngung, Faltenbehandlung, PRP-Therapie und mehr – professionelle ästhetische Behandlungen direkt in unserer Praxis in Zürich-Seefeld.
+            </p>
+            </div>
+            <a href="https://www.med-esthec.ch/" target="_blank" rel="noopener noreferrer" className="btn">Zu Med-Esthec</a>
+          </FadeIn>
         </section>
       )}
 
