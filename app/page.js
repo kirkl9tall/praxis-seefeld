@@ -1,4 +1,5 @@
-import GroupTeam from '@/components/GroupTeam';
+import DoctorIcon from '@/components/DoctorIcon';
+import TeamFocus from '@/components/TeamFocus';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE, FEATURES } from '@/data/siteData';
@@ -6,6 +7,7 @@ import { SERVICES_INTRO, SERVICE_GROUPS } from '@/data/services';
 import { ARTICLES } from '@/data/articles';
 import { HOME_FAQ } from '@/data/homeFaq';
 import { TEAM } from '@/data/team';
+import { GROUP_TEAM } from '@/data/groupTeam';
 import { SHOW_MED_ESTHEC } from '@/data/switches';
 import { CLINIC_FULL, CLINIC_ID } from '@/data/clinicSchema';
 import { pageMeta } from '@/data/pageMeta';
@@ -24,6 +26,12 @@ import MapEmbed from '@/components/MapEmbed';
 import {
   PhoneIcon, MailIcon, MapPinIcon, ClockIcon, CalendarIcon, ArrowRightIcon, StarIcon,
 } from '@/components/Icons';
+
+/* The doctors of this practice first, then the colleagues of the other Praxen Jerumed */
+const WHOLE_TEAM = [
+  ...TEAM.map((d) => ({ ...d, href: `/team/${d.slug}`, places: 'Zürich-Seefeld' })),
+  ...GROUP_TEAM.map((d) => ({ ...d, href: d.url })),
+];
 
 export const metadata = pageMeta({
   title: 'Hausarzt in Zürich-Seefeld',
@@ -178,22 +186,25 @@ export default function HomePage() {
       <section id="team" className="team">
         <div className="teamInner">
           <SectionTitle sub="Unser Team" title="Wir sprechen Deutsch, Arabisch, Englisch und Griechisch" />
-          <p className="teamDesc">Unsere Ärzte nehmen sich Zeit für Ihre Gesundheit – von der akuten Beschwerde bis zur Vorsorge.</p>
-          <div className="teamGrid">
-            {TEAM.map((d, i) => (
-              <FadeIn key={d.slug}>
-                <Link href={`/team/${d.slug}`} className="teamCard teamCardClickable">
-                  <Image src={d.photo} alt={d.name} className="teamPhoto" width={400} height={400} sizes="(max-width: 600px) 60vw, 280px" loading="lazy" />
+          <p className="teamDesc">Unsere Ärzte nehmen sich Zeit für Ihre Gesundheit – von der akuten Beschwerde bis zur Vorsorge. Bei jeder Person steht, wo ihre Sprechstunde stattfindet.</p>
+          <TeamFocus />
+          <div className="teamGrid teamAll">
+            {WHOLE_TEAM.map((d) => (
+              <FadeIn key={d.href}>
+                <Link href={d.href} {...(d.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="teamCard teamCardClickable">
+                  {d.photo
+                    ? <Image src={d.photo} alt={d.name} className="teamPhoto" width={400} height={400} sizes="(max-width: 600px) 60vw, 280px" loading="lazy" />
+                    : <span className="teamPhoto teamIcon"><DoctorIcon /></span>}
                   <h3>{d.name}</h3>
-                  <p>{d.role}</p>
+                  {d.role && <p>{d.role}</p>}
                   {d.roleDetail && <p>{d.roleDetail}</p>}
-                  <p className="teamLanguages">Sprachen: {d.languages}</p>
+                  {d.languages && <p className="teamLanguages">Sprachen: {d.languages}</p>}
+                  <p className="teamPlace">Sprechstunde in: {d.places}</p>
                   <span className="teamMore">Arztprofil ansehen →</span>
                 </Link>
               </FadeIn>
             ))}
           </div>
-          <GroupTeam Heading="h3" />
           <div className="sectionMore">
             <Link href="/team" className="btn btnOutline">Unser Ärzteteam kennenlernen →</Link>
           </div>
